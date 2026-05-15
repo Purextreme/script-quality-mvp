@@ -1,0 +1,28 @@
+api:
+  endpoint: https://openrouter.ai/api/v1/chat/completions
+models:
+  team_ai:
+    drafter: google/gemini-3.1-pro-preview
+    reviewer: anthropic/claude-opus-4.7
+    refiner: openai/gpt-5.5
+  baselines:
+  - bytedance-seed/seed-2.0-lite
+  - openai/gpt-5.4
+  judges:
+  - openai/gpt-5.5
+  - anthropic/claude-opus-4.7
+  - google/gemini-3.1-pro-preview
+generation:
+  temperature: 0.7
+  max_tokens: 8000
+  timeout_seconds: 120
+  max_revision_rounds: 1
+app:
+  save_runs: true
+  output_dir: runs
+prompts:
+  drafter: ''
+  reviewer: ''
+  refiner: ''
+  baseline: ''
+  judge: ''
